@@ -60,16 +60,13 @@ class PostViewModel(
         }
     }
 
-    // Detail screen
     fun selectPost(id: String) {
-        // Fast path: already in the loaded list
         val cached = _uiState.value.posts.firstOrNull { it.id == id }
         if (cached != null) {
             _uiState.update { it.copy(selectedPost = cached, error = null) }
             return
         }
 
-        // Slow path: fetch it (e.g. opened from a notification)
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
 
