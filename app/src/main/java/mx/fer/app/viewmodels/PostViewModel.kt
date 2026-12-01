@@ -14,10 +14,10 @@ import mx.fer.app.model.PostType
 
 data class PostsUiState(
     val isLoading: Boolean = false,
-    val isRefreshing: Boolean = false,     // pull-to-refresh: keeps the list visible
+    val isRefreshing: Boolean = false,
     val posts: List<Post> = emptyList(),
-    val selectedType: PostType? = null,   // null = show all
-    val selectedPost: Post? = null,       // post shown in the detail screen
+    val selectedType: PostType? = null,
+    val selectedPost: Post? = null,
     val error: String? = null
 )
 
@@ -46,7 +46,6 @@ class PostViewModel(
 
     fun onTypeSelected(type: PostType?) = loadPosts(type)
 
-    // Pull to refresh: reloads without replacing the list with placeholders
     fun refresh() {
         if (_uiState.value.isRefreshing) return
         viewModelScope.launch {
@@ -56,7 +55,6 @@ class PostViewModel(
                     _uiState.update { it.copy(isRefreshing = false, posts = posts, error = null) }
                 }
                 .onFailure {
-                    // Keep the current list; the user can pull again
                     _uiState.update { it.copy(isRefreshing = false) }
                 }
         }

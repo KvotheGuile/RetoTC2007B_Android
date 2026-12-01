@@ -48,10 +48,8 @@ import mx.fer.app.views.components.PostImage
 import mx.fer.app.views.components.SectionTitle
 import mx.fer.app.views.components.label
 
-/** Height of the area holding the back and share buttons, under the status bar. */
 private val TopBarHeight = 64.dp
 
-/** Post detail (RF-08): image on top, then channel, title, date and the full text. */
 @Composable
 fun PostScreen(
     postId: String,
@@ -66,21 +64,16 @@ fun PostScreen(
         viewModel.registerView(postId)
     }
 
-    // Clear the selection when leaving, so the next post doesn't flash the old one
     DisposableEffect(postId) {
         onDispose { viewModel.clearSelectedPost() }
     }
 
-    // Use the already loaded list on the very first frame, so the shared image transition
-    // has its target immediately. Fall back to the fetched post (e.g. from a notification).
     val post = state.selectedPost?.takeIf { it.id == postId }
         ?: state.posts.firstOrNull { it.id == postId }
 
     val scroll = rememberScrollState()
     val hasImage = post?.linkImg != null
 
-    // Once the content scrolls under the floating buttons, a solid bar appears behind them
-    // so the title doesn't overlap the status bar and the back/share buttons.
     val density = LocalDensity.current
     val screenWidth = LocalConfiguration.current.screenWidthDp.dp
     val statusBarTop = WindowInsets.statusBars.getTop(density)
@@ -148,7 +141,6 @@ private fun PostContent(post: Post, scroll: ScrollState) {
                         .aspectRatio(4f / 3f)
                         .clickable(onClickLabel = "Ampliar imagen") { zoomed = true }
                 )
-                // Top scrim keeps the status bar and the floating buttons readable
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -196,7 +188,7 @@ private fun PostContent(post: Post, scroll: ScrollState) {
                     attachments.forEach { AttachmentCard(it) }
                 }
             }
-            // TODO: video attachments once the backend defines how they arrive.
+            // TODO: video attachments
 
             Spacer(Modifier.height(32.dp))
         }
@@ -207,7 +199,6 @@ private fun PostContent(post: Post, scroll: ScrollState) {
     }
 }
 
-/** Back and share buttons floating over the content. */
 @Composable
 private fun TopActions(onBack: () -> Unit, post: Post?, overImage: Boolean) {
     val context = LocalContext.current
@@ -254,7 +245,6 @@ private fun TopActions(onBack: () -> Unit, post: Post?, overImage: Boolean) {
     }
 }
 
-/** Full-screen image with pinch to zoom and double tap to reset. */
 @Composable
 private fun ZoomableImageDialog(url: String, onDismiss: () -> Unit) {
     Dialog(
