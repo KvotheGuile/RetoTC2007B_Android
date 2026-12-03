@@ -153,7 +153,9 @@ private fun PostContent(post: Post, scroll: ScrollState) {
                 )
             }
         } else {
-            Spacer(Modifier.statusBarsPadding().height(TopBarHeight))
+            Spacer(Modifier
+                .statusBarsPadding()
+                .height(TopBarHeight))
         }
 
         Column(Modifier.padding(horizontal = Dimens.ScreenPadding, vertical = Dimens.SpacingXL)) {
@@ -227,10 +229,17 @@ private fun TopActions(onBack: () -> Unit, post: Post?, overImage: Boolean) {
             IconButton(
                 colors = colors,
                 onClick = {
+
+                    var documentsLinks = ""
+
+                    post.attachments?.forEach { attachment ->
+                        documentsLinks += "\n${attachment.name}: ${listOf(attachment)}"
+                    }
+
                     val send = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(Intent.EXTRA_SUBJECT, post.title)
-                        putExtra(Intent.EXTRA_TEXT, "${post.title}\n\n${post.description}")
+                        putExtra(Intent.EXTRA_TEXT, "${post.title}\n\n${post.description}${documentsLinks}")
                     }
                     context.startActivity(Intent.createChooser(send, "Compartir publicación"))
                 }

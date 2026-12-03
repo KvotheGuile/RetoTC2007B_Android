@@ -50,7 +50,7 @@ fun AttachmentCard(
                 interactionSource = interaction,
                 indication = ripple(),
                 role = Role.Button,
-                onClickLabel = "Abrir PDF"
+                onClickLabel = "Abrir"
             ) {
                 openInBrowser(context, attachment.url)
             }
@@ -80,11 +80,11 @@ fun AttachmentCard(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = "PDF",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+//            Text(
+//                text = "PDF",
+//                style = MaterialTheme.typography.labelSmall,
+//                color = MaterialTheme.colorScheme.onSurfaceVariant
+//            )
         }
         Icon(
             painter = painterResource(R.drawable.ic_open_in_new),
