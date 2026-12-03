@@ -233,7 +233,7 @@ private fun TopActions(onBack: () -> Unit, post: Post?, overImage: Boolean) {
                     var documentsLinks = ""
 
                     post.attachments?.forEach { attachment ->
-                        documentsLinks += "\n${attachment.name}: ${listOf(attachment)}"
+                        documentsLinks += "\n${attachment.name}: ${attachment.url}"
                     }
 
                     val send = Intent(Intent.ACTION_SEND).apply {
