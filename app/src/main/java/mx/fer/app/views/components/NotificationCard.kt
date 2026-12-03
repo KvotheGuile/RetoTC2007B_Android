@@ -131,7 +131,7 @@ fun NotificationCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (isRead) MaterialTheme.colorScheme.onSurfaceVariant
                 else MaterialTheme.colorScheme.onPrimaryContainer,
-                maxLines = 3,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
